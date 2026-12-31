@@ -1,6 +1,6 @@
 export function downloadWindowsReadme(): void {
-  const content = `Alex — AI Voice Typing (Windows 10/11 64-bit)
-==============================================
+  const content = `Alex — AI Voice Typing (Windows 10/11 64-bit & Web Preview)
+==========================================================
 
 Quick Start (Windows Single-File Build)
 ---------------------------------------
@@ -12,12 +12,27 @@ Quick Start (Windows Single-File Build)
    (The Alt release right after Alt+A does not stop recording.
     Pressing Alt+A again also stops as a backup.)
 
-Languages Supported
--------------------
-- Auto: Detects English, Hinglish, or Hindi automatically.
-- English: Tuned for Indian English accents and fast speech.
-- Hinglish: Hindi + English mixed, written in Roman letters.
-- Hindi: Written in Devanagari script.
+Languages & Offline Packs
+-------------------------
+- English: Works both Online & Offline. Offline uses a lightweight
+  whisper-base.en (~142 MB) model (no 809 MB file required).
+- Hindi (Devanagari), Hinglish (Roman), & Auto:
+  When selected in Offline mode, choose between:
+  * Use Online Mode (instant, no download)
+  * Download Hindi & Multilingual Pack (~809 MB) once so Hindi
+    works in both Online & Offline modes.
+
+Speed & Gemini Correction Models
+--------------------------------
+- Single streaming request shows Raw text immediately while Corrected
+  text finishes right behind it.
+- Fast mode (ON by default): 32 kbps speech-optimized audio upload.
+- Instant cleanup (0 ms): Optional rule-based cleanup after speech-to-text.
+- Gemini Correction Model options:
+  * gemini-3.5-flash-lite (Default — lightest & fastest)
+  * gemini-helium (Fast & balanced)
+  * gemini-4-hydrogen (Extra grammar & Hinglish accuracy)
+  * Custom Gemini model ID
 
 Strict AI Correction Rules
 --------------------------
@@ -27,31 +42,33 @@ Strict AI Correction Rules
 - Never changes names, numbers, dates, or technical words.
 - Always keeps Raw and Corrected text visible side by side.
 
-Privacy & Modes
----------------
-- Online Mode: Sends voice only to your chosen provider (Google Gemini or
-  OpenAI ChatGPT). Free API tiers have rate limits.
-- Offline Mode:
-  * English Offline uses a lightweight local model (whisper-base.en, ~142 MB)
-    so you do not need to download an 809 MB file for English.
-  * For Hindi, Hinglish, or Auto detection, switch to Online mode — or
-    optionally download the larger multilingual pack (~809 MB) in Settings.
-  * Offline text cleanup is safe rule-based cleanup and voice stays local.
-- History stays on your PC only (default max 50 text-only entries, auto-delete
-  after 7 days, optional OFF toggle for zero storage — audio is never saved).
-  Reference designs reviewed: OpenWhispr (fast streaming + lightweight local),
-  Handy (history limit/auto-delete/off privacy controls), and PipeVoice
-  (lean 50-entry cap and small ~142 MB local English model).
+Privacy, History & Storage
+--------------------------
+- Online Mode sends voice only to your chosen provider. Free tiers have limits.
+- Offline Mode keeps voice local with safe rule-based cleanup.
+- History saves TEXT ONLY (audio is never saved):
+  * Default cap: 50 entries (25 / 50 / 100 / 200)
+  * Auto-delete: After 7 days (24h / 7d / 30d / Never)
+  * Save history ON/OFF toggle on History, Home bar, and Settings
+- No personal dictionary feature.
+- GitHub-safe: API key is read from process.env.GEMINI_API_KEY only and
+  never hardcoded or stored in the browser (.env* is gitignored).
+
+Reference Designs Reviewed
+--------------------------
+- OpenWhispr (fast streaming + lightweight local)
+- Handy (history limit / auto-delete / Save History OFF privacy controls)
+- PipeVoice (lean 50-entry cap and small ~142 MB local English model)
 
 Note About This Web Preview Environment
 ---------------------------------------
 This interactive web preview runs inside a Linux sandbox where native
-Windows .NET compilation is unavailable. Therefore:
+Windows .NET compilation is unavailable:
 - Alex.exe could not be compiled inside this browser sandbox.
-- Windows-specific features that require testing on a real Windows 10/11 PC:
+- Windows-specific features to verify on a Windows 10/11 PC:
   * Global low-level keyboard hook (WH_KEYBOARD_LL) for lone-Alt tap
   * Suppressing Windows menu-bar activation after lone Alt
-  * Clipboard + Ctrl+V paste into Notepad, Word, and elevated/admin windows
+  * Clipboard + Ctrl+V paste into Notepad, Word, and elevated/admin apps
   * Windows Credential Manager encryption for user-supplied API keys
   * System tray minimize and Start with Windows registry entry
   * Local Whisper binary download and CPU/GPU inference
