@@ -1,0 +1,6 @@
+{
+  "name": "Alex",
+  "description": "Local-first AI voice-typing workspace for English, Hinglish, and Hindi with raw vs corrected comparison.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
