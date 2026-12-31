@@ -85,17 +85,24 @@ Inspired by **Handy** and **PipeVoice** (lean storage, no audio cached):
 
 ## Building `Alex.exe` on Windows
 
-This web workspace runs on Linux without the .NET SDK, so `Alex.exe` cannot be compiled here directly. To build a single self-contained Windows 10/11 64-bit `Alex.exe` from a C#/.NET 8 WPF/WinForms project:
+The standalone C#/.NET 8 Windows desktop project is included in **`windows/AlexWindows/`** (with embedded **`alex.ico`**, **`alex-logo.png`**, global **`Alt+A` / lone-`Alt`** keyboard hook, Windows **DPAPI** key encryption, system tray, floating pill, and clipboard paste/restore).
 
-```bash
+### Option 1 — Easiest (GitHub Actions, no installs needed)
+1. Push this repo to GitHub.
+2. Open the **Actions** tab → select **Build Windows Alex.exe** → click **Run workflow** (also runs automatically on pushes touching `windows/AlexWindows/`).
+3. Download the **`Alex-Windows-Exe`** artifact and unzip it to get **`Alex.exe`**.
+
+### Option 2 — Build locally on a Windows PC
+Install the free **.NET 8 SDK**, open PowerShell inside `windows/AlexWindows/`, and run:
+
+```powershell
 dotnet publish -c Release -r win-x64 --self-contained true \
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
 ```
 
-### Windows-Only Features to Test on a Windows PC
-- Global low-level keyboard hook (`WH_KEYBOARD_LL`) for lone-`Alt` tap stop
-- Suppressing Windows menu-bar activation after tapping `Alt`
-- Clipboard + `Ctrl+V` paste into Notepad, Word, browsers, and elevated/admin apps
-- Windows Credential Manager encryption for user-supplied Google/OpenAI keys
-- System tray minimize and Start with Windows toggle
-- Native local Whisper binary download & CPU/GPU inference
+Your single file appears at `bin\Release\net8.0-windows\win-x64\publish\Alex.exe`.
+
+### Honest Notes (Not Tested on Linux Sandbox)
+- Because this workspace runs on Linux without the .NET SDK, the C# Windows project could not be compiled or runtime-tested here.
+- Please test on a Windows 10/11 PC: global `Alt+A` start / lone-`Alt` stop hook, menu-bar suppression, clipboard + `Ctrl+V` paste into Notepad/Word/admin windows, DPAPI-encrypted Google/OpenAI keys, system tray minimize, and Start with Windows.
+- Offline local Whisper binary inference is not yet bundled in the C# client; offline mode currently provides safe rule-based cleanup out of the box.

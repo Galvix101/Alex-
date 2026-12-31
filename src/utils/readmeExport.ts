@@ -60,23 +60,34 @@ Reference Designs Reviewed
 - Handy (history limit / auto-delete / Save History OFF privacy controls)
 - PipeVoice (lean 50-entry cap and small ~142 MB local English model)
 
-Note About This Web Preview Environment
----------------------------------------
-This interactive web preview runs inside a Linux sandbox where native
-Windows .NET compilation is unavailable:
-- Alex.exe could not be compiled inside this browser sandbox.
-- Windows-specific features to verify on a Windows 10/11 PC:
-  * Global low-level keyboard hook (WH_KEYBOARD_LL) for lone-Alt tap
-  * Suppressing Windows menu-bar activation after lone Alt
-  * Clipboard + Ctrl+V paste into Notepad, Word, and elevated/admin apps
-  * Windows Credential Manager encryption for user-supplied API keys
-  * System tray minimize and Start with Windows registry entry
-  * Local Whisper binary download and CPU/GPU inference
+How to Get Alex.exe (Included C#/.NET 8 Project)
+------------------------------------------------
+The standalone Windows project is in windows/AlexWindows/ with:
+- Embedded multi-size alex.ico and alex-logo.png
+- Global Alt+A start / lone-Alt stop hook (WH_KEYBOARD_LL)
+- Windows DPAPI encrypted storage for your own Google/OpenAI API keys
+- System tray, floating pill, and clipboard + Ctrl+V paste/restore
+- Default gemini-3.5-flash-lite correction model & lean 50-entry history
 
-Packaging Command (When Building the Native .NET 8 WPF/WinForms App on Windows)
--------------------------------------------------------------------------------
+Option 1 — GitHub Actions (Easiest, nothing to install):
+1. Push this repo to GitHub.
+2. Open the Actions tab -> Build Windows Alex.exe -> Run workflow.
+3. Download the Alex-Windows-Exe artifact and unzip to get Alex.exe.
+
+Option 2 — Build on your Windows PC (.NET 8 SDK):
+Inside windows/AlexWindows/, run:
 dotnet publish -c Release -r win-x64 --self-contained true \\
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+
+Honest Notes
+------------
+- Written in a Linux sandbox without the .NET SDK, so Alex.exe could not
+  be compiled or runtime-tested here. Please test on Windows 10/11:
+  * Global Alt+A / lone-Alt hook and menu-bar suppression
+  * Paste into Notepad, Word, browsers, and elevated/admin apps
+  * DPAPI key encryption, system tray minimize, Start with Windows
+- Offline local Whisper binary inference is not yet bundled in the C#
+  client; offline mode currently uses safe rule-based cleanup.
 `;
 
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
